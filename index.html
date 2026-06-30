@@ -1,61 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rolex Collection</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #080808; color: #f0f0f0; font-family: 'Georgia', serif; min-height: 100vh; }
-    header { text-align: center; padding: 70px 20px 50px; border-bottom: 1px solid #1e1e1e; }
-    header h1 { font-size: 52px; letter-spacing: 12px; text-transform: uppercase; color: #c9a84c; font-weight: 300; margin-bottom: 12px; }
-    header p { font-size: 12px; letter-spacing: 5px; color: #666; text-transform: uppercase; }
-    .collection { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; padding: 60px 40px; max-width: 1200px; margin: 0 auto; }
-    .watch-card { background: #0f0f0f; overflow: hidden; border: 1px solid #1a1a1a; transition: border-color 0.3s; }
-    .watch-card:hover { border-color: #c9a84c; }
-    .img-wrap { overflow: hidden; height: 320px; }
-    .watch-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
-    .watch-card:hover img { transform: scale(1.05); }
-    .watch-info { padding: 28px; }
-    .watch-info h2 { font-size: 18px; letter-spacing: 3px; color: #c9a84c; font-weight: 400; text-transform: uppercase; margin-bottom: 10px; }
-    .watch-info p { font-size: 13px; color: #777; letter-spacing: 0.5px; line-height: 1.8; }
-    footer { text-align: center; padding: 50px; border-top: 1px solid #1a1a1a; font-size: 11px; letter-spacing: 4px; color: #333; text-transform: uppercase; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolex | A Legacy of Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gold-dark: #8a6f2e;
+            --black: #080808;
+            --card: #141414;
+            --text: #e8e4de;
+            --text-muted: #7a766f;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--black);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.6rem 4rem;
+            background: linear-gradient(to bottom, rgba(8,8,8,0.96) 0%, transparent 100%);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.12rem;
+            text-decoration: none;
+        }
+
+        .crown { font-size: 1.6rem; color: var(--gold); line-height: 1; }
+
+        .logo-wordmark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0.55em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        nav { display: flex; gap: 2.5rem; }
+
+        nav a {
+            font-size: 0.63rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--gold); }
+
+        /* ── HERO ── */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 50% at 50% 60%, rgba(201,168,76,0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.8rem;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.2rem, 7vw, 7.5rem);
+            font-weight: 300;
+            line-height: 1.02;
+            color: var(--text);
+            margin-bottom: 1.8rem;
+        }
+
+        .hero h1 em { font-style: italic; color: var(--gold); }
+
+        .hero-desc {
+            max-width: 460px;
+            font-size: 0.78rem;
+            font-weight: 300;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            line-height: 2;
+            margin-bottom: 3rem;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 0.95rem 3rem;
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--gold);
+            text-decoration: none;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .scroll-hint span {
+            font-size: 0.55rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.25; }
+            50%       { opacity: 1; }
+        }
+
+        /* ── COLLECTION SECTION ── */
+        .watches {
+            padding: 9rem 4rem 8rem;
+            max-width: 1380px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-eyebrow {
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 300;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+        }
+
+        .section-header p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        /* ── CARD GRID ── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        box-shadow 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid transparent;
+            transition: border-color 0.35s;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.55); }
+        .card:hover::after { border-color: rgba(201,168,76,0.45); }
+
+        /* Fixed 3:4 image container — same crop for every watch */
+        .img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: #0c0c0c;
+            overflow: hidden;
+        }
+
+        .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card:hover .img-wrap img { transform: scale(1.06); }
+
+        .badge {
+            position: absolute;
+            top: 1.1rem;
+            left: 1.1rem;
+            z-index: 3;
+            padding: 0.22rem 0.72rem;
+            font-size: 0.52rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--gold);
+        }
+
+        /* Card body */
+        .card-body {
+            padding: 1.8rem 2rem 2rem;
+            border-top: 1px solid rgba(201,168,76,0.12);
+        }
+
+        .collection-label {
+            font-size: 0.58rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.4rem;
+        }
+
+        .watch-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1.05;
+            margin-bottom: 0.3rem;
+        }
+
+        .watch-ref {
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            margin-bottom: 1.4rem;
+        }
+
+        .divider {
+            width: 2rem;
+            height: 1px;
+            background: var(--gold);
+            margin-bottom: 1.3rem;
+        }
+
+        .features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .features li::before {
+            content: '—';
+            color: var(--gold);
+            font-size: 0.6rem;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.58rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+
+        .card-link:hover { gap: 0.9rem; }
+        .card-link .arrow { font-size: 0.9rem; }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.4rem;
+            text-align: center;
+        }
+
+        .footer-crown { font-size: 1.4rem; color: var(--gold); }
+
+        .footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.55em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .footer-line { width: 40px; height: 1px; background: var(--gold-dark); }
+
+        .footer-text {
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .footer-copy {
+            font-size: 0.56rem;
+            color: rgba(122,118,111,0.4);
+            letter-spacing: 0.05em;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1100px) {
+            .grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+            header { padding: 1.4rem 2rem; }
+            nav { display: none; }
+            .watches { padding: 7rem 2rem 6rem; }
+            footer { padding: 3rem 2rem; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 3rem; }
+            .card-body { padding: 1.4rem 1.4rem 1.6rem; }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <h1>Rolex</h1>
-    <p>A Crown for Every Achievement</p>
-  </header>
-  <div class="collection">
-    <div class="watch-card">
-      <div class="img-wrap">
-        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&q=80" alt="Rolex Submariner">
-      </div>
-      <div class="watch-info">
-        <h2>Submariner</h2>
-        <p>The quintessential diver's watch. Water-resistant to 300 metres with a unidirectional rotatable bezel.</p>
-      </div>
-    </div>
-    <div class="watch-card">
-      <div class="img-wrap">
-        <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=800&q=80" alt="Rolex Daytona">
-      </div>
-      <div class="watch-info">
-        <h2>Daytona</h2>
-        <p>Born for racing. A chronograph of legendary status, precision-engineered for the track.</p>
-      </div>
-    </div>
-    <div class="watch-card">
-      <div class="img-wrap">
-        <img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?w=800&q=80" alt="Rolex GMT-Master II">
-      </div>
-      <div class="watch-info">
-        <h2>GMT-Master II</h2>
-        <p>Designed for transcontinental travellers. Reads two time zones simultaneously with total precision.</p>
-      </div>
-    </div>
-  </div>
-  <footer>&copy; 2026 &nbsp;&middot;&nbsp; Rolex Collection</footer>
+
+    <!-- ── HEADER ── -->
+    <header>
+        <a class="logo" href="#">
+            <span class="crown">♛</span>
+            <span class="logo-wordmark">Rolex</span>
+        </a>
+        <nav>
+            <a href="#watches">Watches</a>
+            <a href="https://www.rolex.com/en-us/watches/find-rolex" target="_blank" rel="noopener">All Models</a>
+            <a href="https://www.rolex.com/en-us" target="_blank" rel="noopener">Official Site</a>
+        </nav>
+    </header>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <p class="hero-eyebrow">Est. 1905 · Geneva, Switzerland</p>
+        <h1>The Art of<br><em>Perpetual</em><br>Excellence</h1>
+        <p class="hero-desc">
+            Three icons of Swiss horology. Decades of craftsmanship distilled into
+            instruments of precision that transcend time itself.
+        </p>
+        <a href="#watches" class="btn-gold">Explore the Collection</a>
+        <div class="scroll-hint">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ── WATCHES ── -->
+    <section class="watches" id="watches">
+        <div class="section-header">
+            <p class="section-eyebrow">The Collection</p>
+            <h2>Three Iconic Timepieces</h2>
+            <p>
+                Each model a masterpiece of horological innovation — crafted to the highest
+                standards of Swiss precision and enduring elegance.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <!-- ① SKY-DWELLER — 18ct White Gold, Ref. 336939 -->
+            <div class="card">
+                <div class="img-wrap">
+                    <!-- Wikimedia Commons · Rolex_Sky-Dweller_in_oro_bianco.jpg · CC BY-SA 4.0 · 1524×1600 px -->
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/1/13/Rolex_Sky-Dweller_in_oro_bianco.jpg"
+                        alt="Rolex Sky-Dweller in 18ct White Gold"
+                        loading="lazy"
+                    />
+                    <span class="badge">Sky-Dweller</span>
+                </div>
+                <div class="card-body">
+                    <p class="collection-label">Oyster Perpetual</p>
+                    <h3 class="watch-name">Sky-Dweller</h3>
+                    <p class="watch-ref">Ref. 336939 &nbsp;·&nbsp; 18ct White Gold &nbsp;·&nbsp; 42 mm</p>
+                    <div class="divider"></div>
+                    <ul class="features">
+                        <li>Annual calendar with off-centre month ring display</li>
+                        <li>Dual time zone — simultaneous local &amp; home time</li>
+                        <li>Ring Command bezel for intuitive function selection</li>
+                        <li>Self-winding Calibre 9002 · 72-hour power reserve</li>
+                    </ul>
+                    <a class="card-link" href="https://www.rolex.com/en-us/watches/sky-dweller/all-models" target="_blank" rel="noopener">
+                        Discover more <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ② COSMOGRAPH DAYTONA — 18ct Yellow Gold -->
+            <div class="card">
+                <div class="img-wrap">
+                    <!-- Wikimedia Commons · Rolex_Cosmograph_Daytona.png · CC BY 2.0 · 990×961 px -->
+                    <!-- Shows: 18ct yellow gold Cosmograph Daytona on a wrist -->
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Rolex_Cosmograph_Daytona.png"
+                        alt="Rolex Cosmograph Daytona in 18ct Yellow Gold"
+                        loading="lazy"
+                    />
+                    <span class="badge">Daytona</span>
+                </div>
+                <div class="card-body">
+                    <p class="collection-label">Oyster Perpetual Cosmograph</p>
+                    <h3 class="watch-name">Daytona</h3>
+                    <p class="watch-ref">Cosmograph &nbsp;·&nbsp; 18ct Yellow Gold &nbsp;·&nbsp; 40 mm</p>
+                    <div class="divider"></div>
+                    <ul class="features">
+                        <li>High-performance chronograph with three counters</li>
+                        <li>Tachymeter scale bezel for speed measurement</li>
+                        <li>Self-winding Calibre 4130 · 72-hour power reserve</li>
+                        <li>Born from motorsport heritage at Daytona, 1963</li>
+                    </ul>
+                    <a class="card-link" href="https://www.rolex.com/en-us/watches/cosmograph-daytona/all-models" target="_blank" rel="noopener">
+                        Discover more <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ③ OYSTER PERPETUAL — Oystersteel, Ref. 124200 -->
+            <div class="card">
+                <div class="img-wrap">
+                    <!-- Wikimedia Commons · Rolex_Oyster_Perpetual_34_ref._124200_con_bracciale_Oyster_e_lunetta_liscia.jpg -->
+                    <!-- CC BY-SA 4.0 · 840×1298 px · Shows ref. 124200, Oystersteel, smooth bezel, Oyster bracelet -->
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Rolex_Oyster_Perpetual_34_ref._124200_con_bracciale_Oyster_e_lunetta_liscia.jpg"
+                        alt="Rolex Oyster Perpetual 34, Ref. 124200, Oystersteel"
+                        loading="lazy"
+                    />
+                    <span class="badge">Oyster Perpetual</span>
+                </div>
+                <div class="card-body">
+                    <p class="collection-label">Oyster Perpetual</p>
+                    <h3 class="watch-name">Oyster Perpetual</h3>
+                    <p class="watch-ref">Ref. 124200 &nbsp;·&nbsp; Oystersteel &nbsp;·&nbsp; 34 mm</p>
+                    <div class="divider"></div>
+                    <ul class="features">
+                        <li>The quintessential Rolex — pure, clean, timeless</li>
+                        <li>Smooth bezel with sunbeam-finish dial</li>
+                        <li>Self-winding Calibre 3230 · 70-hour power reserve</li>
+                        <li>Oyster bracelet with folding Oysterclasp</li>
+                    </ul>
+                    <a class="card-link" href="https://www.rolex.com/en-us/watches/oyster-perpetual/all-models" target="_blank" rel="noopener">
+                        Discover more <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <span class="footer-crown">♛</span>
+        <p class="footer-brand">Rolex</p>
+        <div class="footer-line"></div>
+        <p class="footer-text">
+            Watch photography sourced from Wikimedia Commons under Creative Commons licenses.
+            All model names, trademarks, and specifications belong to Rolex SA, Geneva.
+        </p>
+        <p class="footer-copy">© 2024 Fouche Life &nbsp;·&nbsp; For editorial purposes only</p>
+    </footer>
+
 </body>
 </html>
