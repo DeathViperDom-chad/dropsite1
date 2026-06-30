@@ -1,1 +1,61 @@
-<!DOCTYPE html><html><head><title>Coming Soon</title></head><body><h1>Coming Soon</h1></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolex Collection</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #080808; color: #f0f0f0; font-family: 'Georgia', serif; min-height: 100vh; }
+    header { text-align: center; padding: 70px 20px 50px; border-bottom: 1px solid #1e1e1e; }
+    header h1 { font-size: 52px; letter-spacing: 12px; text-transform: uppercase; color: #c9a84c; font-weight: 300; margin-bottom: 12px; }
+    header p { font-size: 12px; letter-spacing: 5px; color: #666; text-transform: uppercase; }
+    .collection { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; padding: 60px 40px; max-width: 1200px; margin: 0 auto; }
+    .watch-card { background: #0f0f0f; overflow: hidden; border: 1px solid #1a1a1a; transition: border-color 0.3s; }
+    .watch-card:hover { border-color: #c9a84c; }
+    .img-wrap { overflow: hidden; height: 320px; }
+    .watch-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .watch-card:hover img { transform: scale(1.05); }
+    .watch-info { padding: 28px; }
+    .watch-info h2 { font-size: 18px; letter-spacing: 3px; color: #c9a84c; font-weight: 400; text-transform: uppercase; margin-bottom: 10px; }
+    .watch-info p { font-size: 13px; color: #777; letter-spacing: 0.5px; line-height: 1.8; }
+    footer { text-align: center; padding: 50px; border-top: 1px solid #1a1a1a; font-size: 11px; letter-spacing: 4px; color: #333; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rolex</h1>
+    <p>A Crown for Every Achievement</p>
+  </header>
+  <div class="collection">
+    <div class="watch-card">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&q=80" alt="Rolex Submariner">
+      </div>
+      <div class="watch-info">
+        <h2>Submariner</h2>
+        <p>The quintessential diver's watch. Water-resistant to 300 metres with a unidirectional rotatable bezel.</p>
+      </div>
+    </div>
+    <div class="watch-card">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=800&q=80" alt="Rolex Daytona">
+      </div>
+      <div class="watch-info">
+        <h2>Daytona</h2>
+        <p>Born for racing. A chronograph of legendary status, precision-engineered for the track.</p>
+      </div>
+    </div>
+    <div class="watch-card">
+      <div class="img-wrap">
+        <img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?w=800&q=80" alt="Rolex GMT-Master II">
+      </div>
+      <div class="watch-info">
+        <h2>GMT-Master II</h2>
+        <p>Designed for transcontinental travellers. Reads two time zones simultaneously with total precision.</p>
+      </div>
+    </div>
+  </div>
+  <footer>&copy; 2026 &nbsp;&middot;&nbsp; Rolex Collection</footer>
+</body>
+</html>
