@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rolex | A Legacy of Excellence</title>
+    <title>Luxury Watch Showcase | Rolex &amp; Audemars Piguet</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after {
@@ -388,6 +388,37 @@
             letter-spacing: 0.05em;
         }
 
+        /* ── BRAND SWITCHING ── */
+        .brand-section { display: none; }
+        .brand-section.active { display: block; }
+
+        .brand-tab {
+            font-size: 0.63rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+            padding-bottom: 0.15rem;
+            border-bottom: 1px solid transparent;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .brand-tab.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .brand-tab:hover { color: var(--gold); }
+
+        .nav-sep {
+            color: rgba(122,118,111,0.3);
+            font-size: 0.6rem;
+            user-select: none;
+        }
+
         /* ── RESPONSIVE ── */
         @media (max-width: 1100px) {
             .grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
@@ -407,16 +438,20 @@
 
     <!-- ── HEADER ── -->
     <header>
-        <a class="logo" href="#">
-            <span class="crown">♛</span>
-            <span class="logo-wordmark">Rolex</span>
+        <a class="logo" href="#" id="site-logo">
+            <span class="crown" id="logo-icon">♛</span>
+            <span class="logo-wordmark" id="logo-text">Rolex</span>
         </a>
         <nav>
-            <a href="#watches">Watches</a>
-            <a href="https://www.rolex.com/en-us/watches/find-rolex" target="_blank" rel="noopener">All Models</a>
-            <a href="https://www.rolex.com/en-us" target="_blank" rel="noopener">Official Site</a>
+            <a href="#" class="brand-tab active" data-brand="rolex">Rolex</a>
+            <span class="nav-sep">/</span>
+            <a href="#" class="brand-tab" data-brand="ap">Audemars Piguet</a>
+            <a href="https://www.rolex.com/en-us" target="_blank" rel="noopener" id="nav-official">Official Site</a>
         </nav>
     </header>
+
+    <!-- ── ROLEX BRAND SECTION ── -->
+    <div id="brand-rolex" class="brand-section active">
 
     <!-- ── HERO ── -->
     <section class="hero">
@@ -563,6 +598,128 @@
         </div>
     </section>
 
+    </div><!-- /#brand-rolex -->
+
+    <!-- ── AUDEMARS PIGUET BRAND SECTION ── -->
+    <div id="brand-ap" class="brand-section">
+
+        <!-- AP HERO -->
+        <section class="hero">
+            <p class="hero-eyebrow">Est. 1875 · Le Brassus, Switzerland</p>
+            <h1>The Spirit of<br><em>Royal</em><br>Innovation</h1>
+            <p class="hero-desc">
+                Three expressions of the Royal Oak — the watch that defied convention,
+                elevated steel to haute horlogerie, and rewrote the rules of luxury forever.
+            </p>
+            <a href="#ap-watches" class="btn-gold">Explore the Collection</a>
+            <div class="scroll-hint">
+                <div class="scroll-line"></div>
+                <span>Scroll</span>
+            </div>
+        </section>
+
+        <!-- AP WATCHES -->
+        <section class="watches" id="ap-watches">
+            <div class="section-header">
+                <p class="section-eyebrow">The Collection</p>
+                <h2>Three Royal Oak Icons</h2>
+                <p>
+                    Each a distinct expression of Gérald Genta's revolutionary design —
+                    the octagonal bezel that changed fine watchmaking in 1972.
+                </p>
+            </div>
+
+            <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+
+                <!-- ROYAL OAK "JUMBO" EXTRA-THIN -->
+                <div class="card">
+                    <div class="img-wrap">
+                        <!-- Wikimedia Commons · Audemars_Piguet_Royal_Oak_ref._15202.jpg -->
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/0/05/Audemars_Piguet_Royal_Oak_ref._15202.jpg"
+                            alt="Audemars Piguet Royal Oak Jumbo Extra-Thin Ref. 15202"
+                            loading="lazy"
+                        />
+                        <span class="badge">Jumbo</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="collection-label">Royal Oak</p>
+                        <h3 class="watch-name">Royal Oak</h3>
+                        <p class="watch-ref">Ref. 15202ST.OO.0944ST.04 &nbsp;·&nbsp; Stainless Steel &nbsp;·&nbsp; 39 mm</p>
+                        <div class="divider"></div>
+                        <ul class="features">
+                            <li>Designed by Gérald Genta in 1972 — watchmaking's great disruption</li>
+                            <li>Iconic octagonal bezel secured by eight hexagonal screws</li>
+                            <li>"Grande Tapisserie" dial with integrated steel bracelet</li>
+                            <li>Self-winding Calibre 2121 · Only 3.05 mm thin · 40-hour reserve</li>
+                        </ul>
+                        <a class="card-link" href="https://www.audemarspiguet.com/com/en/collection/royal-oak/" target="_blank" rel="noopener">
+                            Discover more <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ROYAL OAK OFFSHORE CHRONOGRAPH -->
+                <div class="card">
+                    <div class="img-wrap">
+                        <!-- Wikimedia Commons · Royal_Oak_Offshore_watch_by_Audemars_Piguet.JPG -->
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Royal_Oak_Offshore_watch_by_Audemars_Piguet.JPG"
+                            alt="Audemars Piguet Royal Oak Offshore Chronograph"
+                            loading="lazy"
+                        />
+                        <span class="badge">Offshore</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="collection-label">Royal Oak Offshore</p>
+                        <h3 class="watch-name">Royal Oak Offshore</h3>
+                        <p class="watch-ref">Chronograph &nbsp;·&nbsp; Stainless Steel &nbsp;·&nbsp; 44 mm</p>
+                        <div class="divider"></div>
+                        <ul class="features">
+                            <li>"The Beast" — a bolder, sportier evolution of the Royal Oak</li>
+                            <li>Self-winding chronograph with flyback function</li>
+                            <li>Ceramic pushers, crown guard and bezel inserts</li>
+                            <li>Calibre 3126/3840 · 50-hour power reserve</li>
+                        </ul>
+                        <a class="card-link" href="https://www.audemarspiguet.com/com/en/collection/royal-oak-offshore/" target="_blank" rel="noopener">
+                            Discover more <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ROYAL OAK AUTOMATIC -->
+                <div class="card">
+                    <div class="img-wrap">
+                        <!-- Wikimedia Commons · Royal_Oak_Automatic_.png -->
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/3/35/Royal_Oak_Automatic_.png"
+                            alt="Audemars Piguet Royal Oak Automatic"
+                            loading="lazy"
+                        />
+                        <span class="badge">Royal Oak</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="collection-label">Royal Oak</p>
+                        <h3 class="watch-name">Royal Oak</h3>
+                        <p class="watch-ref">Ref. 15500ST.OO.1220ST.01 &nbsp;·&nbsp; Stainless Steel &nbsp;·&nbsp; 41 mm</p>
+                        <div class="divider"></div>
+                        <ul class="features">
+                            <li>The flagship three-hand — a modern evolution of Genta's vision</li>
+                            <li>Refined "Grande Tapisserie" dial with applied hour markers</li>
+                            <li>Integrated stainless steel bracelet with AP folding clasp</li>
+                            <li>Self-winding Calibre 4302 · 70-hour power reserve</li>
+                        </ul>
+                        <a class="card-link" href="https://www.audemarspiguet.com/com/en/collection/royal-oak/" target="_blank" rel="noopener">
+                            Discover more <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div><!-- /#brand-ap -->
+
     <!-- ── FOOTER ── -->
     <footer>
         <span class="footer-crown">♛</span>
@@ -574,6 +731,53 @@
         </p>
         <p class="footer-copy">© 2024 Fouche Life &nbsp;·&nbsp; For editorial purposes only</p>
     </footer>
+
+    <script>
+        const brandConfig = {
+            rolex: {
+                name: 'Rolex',
+                icon: '♛',
+                official: 'https://www.rolex.com/en-us',
+                wordmarkSpacing: '0.55em',
+                wordmarkSize: '1.05rem'
+            },
+            ap: {
+                name: 'Audemars Piguet',
+                icon: '◆',
+                official: 'https://www.audemarspiguet.com',
+                wordmarkSpacing: '0.18em',
+                wordmarkSize: '0.72rem'
+            }
+        };
+
+        const tabs       = document.querySelectorAll('.brand-tab');
+        const sections   = document.querySelectorAll('.brand-section');
+        const logoText   = document.getElementById('logo-text');
+        const logoIcon   = document.getElementById('logo-icon');
+        const navOfficial = document.getElementById('nav-official');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', e => {
+                e.preventDefault();
+                const brand = tab.dataset.brand;
+                const cfg   = brandConfig[brand];
+
+                tabs.forEach(t => t.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById('brand-' + brand).classList.add('active');
+
+                logoIcon.textContent              = cfg.icon;
+                logoText.textContent              = cfg.name;
+                logoText.style.letterSpacing      = cfg.wordmarkSpacing;
+                logoText.style.fontSize           = cfg.wordmarkSize;
+                navOfficial.href                  = cfg.official;
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
 
 </body>
 </html>
